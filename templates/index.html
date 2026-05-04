@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تشخيص مرض السكري</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="container">
+        <div class="header">
+            <h1>نظام التنبؤ بمرض السكري</h1>
+            <p>أدخل بيانات المريض للحصول على تقدير سريع لحالة السكر باذن الله تعالى .</p>
+        </div>
+
+        <form method="POST" class="prediction-form">
+            <div class="grid-row">
+                <div class="field-group">
+                    <label for="pregnancies">عدد مرات الحمل</label>
+                    <input id="pregnancies" type="number" name="pregnancies" min="0" step="1" placeholder="مثلاً 2" required>
+                </div>
+                <div class="field-group">
+                    <label for="age">العمر</label>
+                    <input id="age" type="number" name="age" min="0" step="1" placeholder="مثلاً 30" required>
+                </div>
+            </div>
+
+            <div class="grid-row">
+                <div class="field-group">
+                    <label for="glucose">مستوى الجلوكوز</label>
+                    <input id="glucose" type="number" name="glucose" min="0" step="1" placeholder="مثلاً 120" required>
+                </div>
+                <div class="field-group">
+                    <label for="bmi">مؤشر كتلة الجسم (BMI)</label>
+                    <input id="bmi" type="number" name="bmi" min="0" step="0.1" placeholder="مثلاً 28.5" required>
+                </div>
+            </div>
+
+            <div class="grid-row">
+                <div class="field-group">
+                    <label for="bloodpressure">ضغط الدم</label>
+                    <input id="bloodpressure" type="number" name="bloodpressure" min="0" step="1" placeholder="مثلاً 72" required>
+                </div>
+                <div class="field-group">
+                    <label for="dpf">عامل الوراثة</label>
+                    <input id="dpf" type="number" name="dpf" min="0" step="0.01" placeholder="مثلاً 0.5" required>
+                </div>
+            </div>
+
+            <div class="grid-row">
+                <div class="field-group">
+                    <label for="skinthickness">سماكة الجلد</label>
+                    <input id="skinthickness" type="number" name="skinthickness" min="0" step="1" placeholder="مثلاً 20" required>
+                </div>
+                <div class="field-group">
+                    <label for="insulin">مستوى الإنسولين</label>
+                    <input id="insulin" type="number" name="insulin" min="0" step="1" placeholder="مثلاً 85" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">احسب النتيجة</button>
+        </form>
+
+        {% if prediction is not none %}
+            <div class="result-box {% if prediction == 1 %}positive{% else %}negative{% endif %}">
+                <h2>النتيجة</h2>
+                <p>
+                    {% if prediction == 1 %}
+                        التنبؤ يشير إلى أن المريض **مصاب بالسكري**.
+                    {% else %}
+                        التنبؤ يشير إلى أن المريض **غير مصاب بالسكري**.
+                    {% endif %}
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
